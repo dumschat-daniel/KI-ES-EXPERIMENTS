@@ -1,0 +1,5 @@
+name: f_26n_img640_100ep          # phone deployment model: long training (vs e_26n_img640 20 ep 0.209)
+eval:
+  epochs: 100
+  imgsz: 640
+  model: yolo26n.pt

@@ -19,6 +19,7 @@ class DataCfg(Strict):
     root: Path
     train_split: str
     val_split: str
+    crop: tuple[float, float, float, float] | None = None  # (x0, y0, x1, y1) as image fractions; None = full image
 
 
 class LowFillCfg(Strict):
@@ -101,6 +102,7 @@ def load_config(variant: Path | None = None) -> RunCfg:
     raw = yaml.safe_load(DEFAULT_CONFIG.read_text(encoding="utf-8"))
     if variant is not None and variant.resolve() != DEFAULT_CONFIG:
         raw = _deep_merge(raw, yaml.safe_load(variant.read_text(encoding="utf-8")) or {})
+    raw["classes"] = {k: v for k, v in raw["classes"].items() if v is not None}  # `6: null` in a variant drops a class
     cfg = RunCfg.model_validate(raw)
     return cfg.model_copy(update={
         "data": cfg.data.model_copy(update={"root": _resolve(cfg.data.root)}),

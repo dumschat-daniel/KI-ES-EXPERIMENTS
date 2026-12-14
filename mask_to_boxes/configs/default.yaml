@@ -8,6 +8,7 @@ data:
   root: ../../sensation_ds_v2_1_1152x768   # SENSATION root (read-only, never written)
   train_split: training                    # training
   val_split: validation                    # validation | testing (keep testing for the final report only)
+  crop: null                               # null | [x0, y0, x1, y1] image fractions, e.g. [0.167, 0.333, 0.833, 1.0] = lower-centre 2/3 (embedded)
 
 classes:                           # SENSATION mask id -> class name. Delete a line to drop that class.
   4: person                        # YOLO ids are assigned 0..K-1 in this order

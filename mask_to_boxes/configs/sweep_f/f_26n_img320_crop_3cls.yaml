@@ -1,0 +1,11 @@
+name: f_26n_img320_crop_3cls     # crop + class reduction combined
+classes:
+  6: null
+  7: null
+data:
+  crop: [0.1667, 0.3333, 0.8333, 1.0]
+eval:
+  epochs: 20
+  imgsz: 320
+  model: yolo26n.pt
+  val_labels: self

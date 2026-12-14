@@ -49,12 +49,17 @@ Val GT per run in column 'val GT' (runs with the same val GT are comparable). AP
 | split_person_vehicle_r5 | labels.per_class.4={'split_radius': 5.0}, labels.per_class.5={'split_radius': 5.0} | 24749 | default | 0.4556 | 0.2547 | 0.5412 | 0.4492 | 0.304 | 0.4174 | 0.2277 | 0.1635 | 0.1607 | 7.4 |
 | split_all_r8 | labels.split_radius=8.0 | 25482 | default | 0.4647 | 0.2534 | 0.5741 | 0.4432 | 0.3073 | 0.4164 | 0.2196 | 0.1719 | 0.1517 | 7.4 |
 | split_all_r5 | labels.split_radius=5.0 | 25572 | default | 0.4443 | 0.2412 | 0.5347 | 0.4388 | 0.3016 | 0.4106 | 0.1943 | 0.1541 | 0.1453 | 7.4 |
+| f_26n_img640_100ep | eval.model=yolo26n.pt, eval.epochs=100, eval.imgsz=640 | 24218 | default | 0.4011 | 0.2174 | 0.5506 | 0.3879 | 0.2497 | 0.4163 | 0.1677 | 0.1183 | 0.1353 | 61.0 |
 | e_26n_img640 | eval.model=yolo26n.pt, eval.epochs=20, eval.imgsz=640 | 24218 | default | 0.3719 | 0.2086 | 0.5221 | 0.3649 | 0.2452 | 0.4177 | 0.1661 | 0.0807 | 0.1333 | 11.0 |
 | b_img640 | eval.epochs=20, eval.imgsz=640 | 24218 | default | 0.3664 | 0.2053 | 0.533 | 0.3675 | 0.2355 | 0.4095 | 0.1693 | 0.0911 | 0.121 | 8.3 |
+| f_26n_img320_crop_3cls | data.crop=[0.1667, 0.3333, 0.8333, 1.0], eval.val_labels=self, eval.model=yolo26n.pt, eval.epochs=20, eval.imgsz=320 | 13603 | f_26n_img320_crop_3cls | 0.3295 | 0.1849 | 0.4772 | 0.3346 | 0.1822 | 0.2885 | - | - | 0.0839 | 12.5 |
 | e_26n_img512 | eval.model=yolo26n.pt, eval.epochs=20, eval.imgsz=512 | 24218 | default | 0.3282 | 0.1848 | 0.4832 | 0.3305 | 0.2087 | 0.3827 | 0.1425 | 0.0791 | 0.1112 | 10.4 |
 | drop_border | labels.drop_border_truncated=True | 8616 | default | 0.3116 | 0.1732 | 0.4428 | 0.3167 | 0.2231 | 0.3265 | 0.107 | 0.1417 | 0.0678 | 7.3 |
 | e_11n_img512 | eval.epochs=20, eval.imgsz=512 | 24218 | default | 0.307 | 0.1713 | 0.479 | 0.3074 | 0.1893 | 0.3595 | 0.1465 | 0.0645 | 0.0965 | 7.6 |
+| f_26n_img416_crop | data.crop=[0.1667, 0.3333, 0.8333, 1.0], eval.val_labels=self, eval.model=yolo26n.pt, eval.epochs=20, eval.imgsz=416 | 14996 | f_26n_img416_crop | 0.3172 | 0.169 | 0.4345 | 0.3257 | 0.2467 | 0.3354 | 0.1399 | 0.0147 | 0.1085 | 13.2 |
+| f_26n_img320_3cls | eval.val_labels=self, eval.model=yolo26n.pt, eval.epochs=20, eval.imgsz=320 | 21863 | f_26n_img320_3cls | 0.2887 | 0.1546 | 0.5067 | 0.2901 | 0.1192 | 0.285 | - | - | 0.0595 | 12.6 |
 | e_26n_img416 | eval.model=yolo26n.pt, eval.epochs=20, eval.imgsz=416 | 24218 | default | 0.2838 | 0.1506 | 0.4644 | 0.2856 | 0.1555 | 0.3337 | 0.131 | 0.0497 | 0.083 | 10.3 |
 | e_11n_img416 | eval.epochs=20, eval.imgsz=416 | 24218 | default | 0.2645 | 0.1418 | 0.4342 | 0.2945 | 0.1517 | 0.3289 | 0.1134 | 0.0397 | 0.0753 | 7.5 |
+| f_26n_img320_crop | data.crop=[0.1667, 0.3333, 0.8333, 1.0], eval.val_labels=self, eval.model=yolo26n.pt, eval.epochs=20, eval.imgsz=320 | 14996 | f_26n_img320_crop | 0.2605 | 0.1383 | 0.4249 | 0.2677 | 0.1875 | 0.2851 | 0.1212 | 0.0178 | 0.0799 | 12.9 |
 | e_26n_img320 | eval.model=yolo26n.pt, eval.epochs=20, eval.imgsz=320 | 24218 | default | 0.2191 | 0.113 | 0.3879 | 0.2199 | 0.119 | 0.2828 | 0.0636 | 0.0405 | 0.059 | 10.0 |
 | e_11n_img320 | eval.epochs=20, eval.imgsz=320 | 24218 | default | 0.1983 | 0.1028 | 0.3641 | 0.2184 | 0.1024 | 0.2715 | 0.0593 | 0.0327 | 0.0481 | 7.8 |

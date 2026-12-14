@@ -48,8 +48,15 @@ Suggested order (E first, it matters for the target devices):
   uv run run.py configs/sweep_d/d_26m.yaml      # ~2 h, optional (wrong direction for embedded)
   uv run report.py
 
+## F - Embedded follow-ups (2026-12-14, 3 h budget)
+- [x] F1 step 11 relevant-GT eval (existing weights): near objects 26n 320/512/640/1152 = 0.26/0.37/0.39/0.50
+- [x] F2 class reduction 3 cls @320: per-class unchanged
+- [x] F3 crop lower-centre 768x512 @320/416 (data.crop option, step 12): training on crops +0.005-0.009 = noise
+- [x] F4 yolo26n @640 100 ep: 0.217 (20 ep 0.209), plateau from ~40 ep
+- [~] F5 yolo26s @640 vs yolo26n @1152 at equal GFLOPs
+- [ ] F6 50 hand-labelled German images: not on this machine (also only semantic masks per pitch) -> blocked
+
 ## Next ideas (not run)
-- Embedded-relevant GT: keep only objects above a size / in the lower image half (near the walker), evaluate per deployment resolution.
-- Class reduction for embedded (e.g. obstacle / person / vehicle) and crop of the relevant image region instead of downscaling.
-- Longer training (100+ ep) for the deployment model; ignore-aware eval inside the Lightning module.
-- Test on the 50 hand-labelled German images (real instance boxes) once available.
+- Ignore-aware + relevant-GT eval inside the Lightning module, so final numbers match these experiments.
+- German GT images through step 05 + step 09/11 once available (domain shift).
+- Nicla Vision: test <= 224 px and a detection head restricted to large objects.

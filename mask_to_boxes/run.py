@@ -40,16 +40,20 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from common import CLASS_COLORS  # noqa: E402
 from config import DEFAULT_CONFIG, EXP_ROOT, RunCfg, load_config, to_dict  # noqa: E402
-from labels import write_split_labels  # noqa: E402
+from labels import crop_px, write_split_labels  # noqa: E402
 
 logger = logging.getLogger("run")
 
 
-def link_images(src: Path, dst: Path) -> None:
+def link_images(src: Path, dst: Path, crop: tuple[float, float, float, float] | None = None) -> None:
     dst.mkdir(parents=True, exist_ok=True)
     for p in src.iterdir():
         t = dst / p.name
         if t.exists():
+            continue
+        if crop is not None:  # cropped copy (same crop as the labels)
+            img = cv2.imread(str(p))
+            cv2.imwrite(str(t), img[crop_px(img.shape, crop)], [cv2.IMWRITE_JPEG_QUALITY, 95])
             continue
         try:
             os.link(p, t)  # hard link: no extra disk space, dataset stays untouched
@@ -143,8 +147,8 @@ def run(variant: Path, overwrite: bool) -> None:
         raise ValueError("reference_config must use the same classes as the run")
     results: dict[str, Any] = {"labels": {}}
     for role, split, lcfg in (("train", cfg.data.train_split, cfg), ("val", cfg.data.val_split, val_cfg)):
-        link_images(cfg.data.root / split / "images", data / role / "images")
-        per_img = write_split_labels(lcfg, split, data / role / "labels")
+        link_images(cfg.data.root / split / "images", data / role / "images", cfg.data.crop)
+        per_img = write_split_labels(lcfg, split, data / role / "labels", cfg.data.crop)
         results["labels"][role] = {"split": split, "label_config": lcfg.name, **label_stats(per_img, names)}
         write_samples(data / role / "images", data / role / "labels", run_dir / "samples" / role, names, mask_ids,
                       cfg.output.n_samples)

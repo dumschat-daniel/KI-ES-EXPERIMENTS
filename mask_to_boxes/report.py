@@ -42,14 +42,17 @@ STEPS = [
      "Interaktiver Vergleich: 16 Val-Bilder, Box-Varianten nebeneinander, Maske/Ignore einblendbar, Modell-Vorhersagen."),
     ("09 Test-Split", "09_test_eval/out/test.md", "Trainierte Phase-C-Gewichte einmalig auf dem zurückgehaltenen Test-Split evaluiert."),
     ("10 Ignore-Eval", "10_ignore_eval/out/ignore_eval.md", "Vorhersagen auf 255-Bereichen (ungelabelte Objekte) verwerfen, dann mAP: zeigt, wie viel FP auf Ignore kosten."),
+    ("11 Relevante GT", "11_relevant_eval/out/relevant_eval.md", "Bewertung nur auf relevanten Objekten (bei Zielauflösung sichtbar bzw. nah) mit vorhandenen Gewichten."),
+    ("12 Crop-Eval", "12_crop_eval/out/crop_eval.md", "Unterer mittlerer Ausschnitt: nur bei Inferenz vs. auch im Training zugeschnitten."),
 ]
 
 PHASES = [
-    ("A – Box-Erzeugung", lambda n: not n.startswith(("b_", "c_", "d_", "e_")), "default"),
+    ("A – Box-Erzeugung", lambda n: not n.startswith(("b_", "c_", "d_", "e_", "f_")), "default"),
     ("B – Trainingsparameter", lambda n: n.startswith("b_"), "b_base"),
     ("C – Bestätigung", lambda n: n.startswith("c_"), "c_base"),
     ("D – Nachfolge", lambda n: n.startswith("d_"), "d_none"),
     ("E – Deployment-Auflösung", lambda n: n.startswith("e_"), "e_none"),
+    ("F – Embedded-Varianten", lambda n: n.startswith("f_"), "f_none"),
 ]
 
 CSS = """body{font:15px/1.5 system-ui,sans-serif;max-width:1100px;margin:2rem auto;padding:0 1rem;color:#222}

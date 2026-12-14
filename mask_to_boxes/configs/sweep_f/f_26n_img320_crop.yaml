@@ -1,0 +1,8 @@
+name: f_26n_img320_crop          # lower-centre crop 768x512 (objects 1.5x larger at 320) vs e_26n_img320
+data:
+  crop: [0.1667, 0.3333, 0.8333, 1.0]
+eval:
+  epochs: 20
+  imgsz: 320
+  model: yolo26n.pt
+  val_labels: self

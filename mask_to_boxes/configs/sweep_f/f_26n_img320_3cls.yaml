@@ -1,0 +1,9 @@
+name: f_26n_img320_3cls          # class reduction: person, vehicle, obstacle (no bicycle / traffic light) vs e_26n_img320
+classes:
+  6: null
+  7: null
+eval:
+  epochs: 20
+  imgsz: 320
+  model: yolo26n.pt
+  val_labels: self

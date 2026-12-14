@@ -109,16 +109,27 @@ def yolo_lines(boxes: list[Box], yolo_id: dict[int, int], img_w: int, img_h: int
     )
 
 
-def _convert_one(mask_path: Path, label_dir: Path, cfg: RunCfg) -> list[tuple[int, int, int]]:
+def crop_px(shape: tuple[int, ...], crop: tuple[float, float, float, float] | None) -> tuple[slice, slice]:
+    h, w = shape[:2]
+    if crop is None:
+        return slice(0, h), slice(0, w)
+    x0, y0, x1, y1 = crop
+    return slice(round(y0 * h), round(y1 * h)), slice(round(x0 * w), round(x1 * w))
+
+
+def _convert_one(mask_path: Path, label_dir: Path, cfg: RunCfg,
+                 crop: tuple[float, float, float, float] | None = None) -> list[tuple[int, int, int]]:
     m = load_mask(mask_path)
+    m = m[crop_px(m.shape, crop)]
     h, w = m.shape
     boxes = boxes_for(m, list(cfg.classes), cfg.labels)
     (label_dir / f"{mask_path.stem}.txt").write_text(yolo_lines(boxes, cfg.yolo_id, w, h), encoding="utf-8")
     return [(cfg.yolo_id[b.cls], b.area, min(b.w, b.h)) for b in boxes]
 
 
-def write_split_labels(cfg: RunCfg, split: str, label_dir: Path) -> list[list[tuple[int, int, int]]]:
-    """Write one YOLO label file per mask; returns (yolo_cls, area, min_side) per box per image."""
+def write_split_labels(cfg: RunCfg, split: str, label_dir: Path,
+                       crop: tuple[float, float, float, float] | None = None) -> list[list[tuple[int, int, int]]]:
+    """Write one YOLO label file per mask (optionally cropped); returns (yolo_cls, area, min_side) per box."""
     label_dir.mkdir(parents=True, exist_ok=True)
     masks = sorted((cfg.data.root / split / "masks").glob("*.png"))
-    return pmap(partial(_convert_one, label_dir=label_dir, cfg=cfg), masks)
+    return pmap(partial(_convert_one, label_dir=label_dir, cfg=cfg, crop=crop), masks)

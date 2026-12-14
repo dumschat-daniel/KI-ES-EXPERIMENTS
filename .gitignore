@@ -7,3 +7,4 @@
 mask_to_boxes/.next/
 mask_to_boxes/09_test_eval/out/ul/
 *.log
+mask_to_boxes/12_crop_eval/out/ul/

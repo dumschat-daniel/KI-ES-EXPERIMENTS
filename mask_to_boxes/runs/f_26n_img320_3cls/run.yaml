@@ -1,0 +1,103 @@
+config:
+  name: f_26n_img320_3cls
+  data:
+    root: C:\Users\ddums\Uni\test\KI-ES\sensation_ds_v2_1_1152x768
+    train_split: training
+    val_split: validation
+    crop: null
+  classes:
+    '4': person
+    '5': vehicle
+    '8': obstacle
+  labels:
+    close_kernel: 3
+    close_shape: rect
+    connectivity: 8
+    min_area: 100
+    min_side: 4
+    drop_border_truncated: false
+    low_fill_filter:
+      enabled: false
+      classes:
+      - 8
+      min_area: 5000
+      max_fill: 0.15
+    split_radius: 0.0
+    split_min_marker: 30
+    per_class: {}
+  eval:
+    enabled: true
+    val_labels: self
+    reference_config: C:\Users\ddums\Uni\test\KI-ES\experiments\mask_to_boxes\configs\default.yaml
+    model: yolo26n.pt
+    epochs: 20
+    imgsz: 320
+    rect: false
+    batch: 8
+    seed: 0
+    workers: 4
+    device: 0
+    train_args: {}
+  output:
+    runs_dir: C:\Users\ddums\Uni\test\KI-ES\experiments\mask_to_boxes\runs
+    n_samples: 6
+variant_file: C:\Users\ddums\Uni\test\KI-ES\experiments\mask_to_boxes\configs\sweep_f\f_26n_img320_3cls.yaml
+results:
+  labels:
+    train:
+      split: training
+      label_config: f_26n_img320_3cls
+      images: 2190
+      empty_images: 96
+      boxes: 21863
+      per_class:
+        person:
+          boxes: 2697
+          min_side_p10: 11.0
+          min_side_p50: 24.0
+        vehicle:
+          boxes: 6217
+          min_side_p10: 12.0
+          min_side_p50: 34.0
+        obstacle:
+          boxes: 12949
+          min_side_p10: 6.0
+          min_side_p50: 16.0
+    val:
+      split: validation
+      label_config: f_26n_img320_3cls
+      images: 281
+      empty_images: 13
+      boxes: 2712
+      per_class:
+        person:
+          boxes: 328
+          min_side_p10: 10.0
+          min_side_p50: 21.0
+        vehicle:
+          boxes: 765
+          min_side_p10: 12.0
+          min_side_p50: 33.0
+        obstacle:
+          boxes: 1619
+          min_side_p10: 5.0
+          min_side_p50: 15.0
+  eval:
+    map50_95: 0.1546
+    map50: 0.2887
+    precision: 0.5067
+    recall: 0.2901
+    per_class:
+      person:
+        ap50_95: 0.1192
+        ap50: 0.2608
+      vehicle:
+        ap50_95: 0.285
+        ap50: 0.4769
+      obstacle:
+        ap50_95: 0.0595
+        ap50: 0.1283
+    train_minutes: 12.6
+    params_m: 2.53
+    gflops_at_imgsz: 1.5
+    inference_ms_per_img: 1.11

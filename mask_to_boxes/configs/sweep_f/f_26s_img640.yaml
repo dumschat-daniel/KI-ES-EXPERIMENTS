@@ -1,0 +1,5 @@
+name: f_26s_img640                # same compute budget (~20 GFLOPs) as yolo26n@1152: bigger model, lower res? vs b_yolo26n
+eval:
+  epochs: 20
+  imgsz: 640
+  model: yolo26s.pt
