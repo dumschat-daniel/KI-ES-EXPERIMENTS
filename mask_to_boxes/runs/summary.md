@@ -49,4 +49,5 @@ Val GT per run in column 'val GT' (runs with the same val GT are comparable). AP
 | split_all_r5 | labels.split_radius=5.0 | 25572 | default | 0.4443 | 0.2412 | 0.5347 | 0.4388 | 0.3016 | 0.4106 | 0.1943 | 0.1541 | 0.1453 | 7.4 |
 | b_img640 | eval.epochs=20, eval.imgsz=640 | 24218 | default | 0.3664 | 0.2053 | 0.533 | 0.3675 | 0.2355 | 0.4095 | 0.1693 | 0.0911 | 0.121 | 8.3 |
 | drop_border | labels.drop_border_truncated=True | 8616 | default | 0.3116 | 0.1732 | 0.4428 | 0.3167 | 0.2231 | 0.3265 | 0.107 | 0.1417 | 0.0678 | 7.3 |
+| e_26n_img320 | eval.model=yolo26n.pt, eval.epochs=20, eval.imgsz=320 | 24218 | default | 0.2191 | 0.113 | 0.3879 | 0.2199 | 0.119 | 0.2828 | 0.0636 | 0.0405 | 0.059 | 10.0 |
 | e_11n_img320 | eval.epochs=20, eval.imgsz=320 | 24218 | default | 0.1983 | 0.1028 | 0.3641 | 0.2184 | 0.1024 | 0.2715 | 0.0593 | 0.0327 | 0.0481 | 7.8 |
