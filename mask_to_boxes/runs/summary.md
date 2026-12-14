@@ -46,6 +46,7 @@ Val GT per run in column 'val GT' (runs with the same val GT are comparable). AP
 | conn4 | labels.connectivity=4 | 24230 | default | 0.4637 | 0.2622 | 0.5388 | 0.4624 | 0.3214 | 0.467 | 0.2106 | 0.1535 | 0.1585 | 7.4 |
 | close5 | labels.close_kernel=5 | 23304 | default | 0.4542 | 0.2611 | 0.5534 | 0.4395 | 0.3077 | 0.4525 | 0.2129 | 0.1702 | 0.1623 | 7.5 |
 | min_area_200 | labels.min_area=200 | 19514 | default | 0.4476 | 0.2599 | 0.556 | 0.443 | 0.3169 | 0.461 | 0.2009 | 0.1674 | 0.1534 | 7.4 |
+| f_26s_img640 | eval.model=yolo26s.pt, eval.epochs=20, eval.imgsz=640 | 24218 | default | 0.4496 | 0.2576 | 0.5692 | 0.4491 | 0.2965 | 0.4656 | 0.2179 | 0.1215 | 0.1863 | 12.6 |
 | split_person_vehicle_r5 | labels.per_class.4={'split_radius': 5.0}, labels.per_class.5={'split_radius': 5.0} | 24749 | default | 0.4556 | 0.2547 | 0.5412 | 0.4492 | 0.304 | 0.4174 | 0.2277 | 0.1635 | 0.1607 | 7.4 |
 | split_all_r8 | labels.split_radius=8.0 | 25482 | default | 0.4647 | 0.2534 | 0.5741 | 0.4432 | 0.3073 | 0.4164 | 0.2196 | 0.1719 | 0.1517 | 7.4 |
 | split_all_r5 | labels.split_radius=5.0 | 25572 | default | 0.4443 | 0.2412 | 0.5347 | 0.4388 | 0.3016 | 0.4106 | 0.1943 | 0.1541 | 0.1453 | 7.4 |

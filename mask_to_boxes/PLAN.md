@@ -53,7 +53,7 @@ Suggested order (E first, it matters for the target devices):
 - [x] F2 class reduction 3 cls @320: per-class unchanged
 - [x] F3 crop lower-centre 768x512 @320/416 (data.crop option, step 12): training on crops +0.005-0.009 = noise
 - [x] F4 yolo26n @640 100 ep: 0.217 (20 ep 0.209), plateau from ~40 ep
-- [~] F5 yolo26s @640 vs yolo26n @1152 at equal GFLOPs
+- [x] F5 equal GFLOPs: 26n@1152 0.299 (near 0.50) > 26s@640 0.258 (near 0.44); at fixed 640 26s +0.049 over 26n
 - [ ] F6 50 hand-labelled German images: not on this machine (also only semantic masks per pitch) -> blocked
 
 ## Next ideas (not run)

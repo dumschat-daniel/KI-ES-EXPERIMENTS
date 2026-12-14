@@ -39,7 +39,7 @@ from config import EXP_ROOT  # noqa: E402
 log = logging.getLogger("relevant_eval")
 HERE = Path(__file__).resolve().parent
 RUNS = ["e_11n_img320", "e_26n_img320", "e_11n_img416", "e_26n_img416", "e_11n_img512", "e_26n_img512",
-        "b_img640", "e_26n_img640", "f_26n_img640_100ep", "b_base", "b_yolo26n", "d_26n_img1536", "c_yolo26s"]
+        "b_img640", "e_26n_img640", "f_26n_img640_100ep", "f_26s_img640", "b_base", "b_yolo26n", "d_26n_img1536", "c_yolo26s"]
 NAMES = list(OBJECT_CLASSES.values())
 W, H = 1152, 768
 
