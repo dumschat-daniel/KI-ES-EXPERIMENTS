@@ -31,14 +31,14 @@ Seed noise (default, seeds 0/1/2) decides what counts as a real difference.
 
 ## D - Follow-ups (running)
 - [x] D1 imgsz 1536 (20 ep): 11n 0.322 (+0.036 vs 1152), 26n 0.331 (+0.032) -> small objects limit everything
-- [ ] D2 c_yolo26s seed 1 (aborted 2026-12-13 22:00, PC off)
-- [ ] D3 yolo26m 40 ep (if time)
+- [x] D2 yolo26s seed 1: 0.347 (seed 0: 0.353) -> 0.350 +- 0.003
+- [x] D3 yolo26m 40 ep: 0.385 (+0.035 vs 26s, 3.2x GFLOPs, 13.8 ms, 176 min)
 - [ ] Idea (not run): ignore-aware eval in the Lightning module (mask out preds on 255) for comparable final numbers
 
 ## E - Deployment resolution (queued after D; user request)
 Target devices (pitch): Galaxy A52s, Nicla Vision -> low input size. 20 ep, compare with b_base / b_img640 / b_yolo26n.
-- [ ] E1 yolo11n @ 320 / 416 / 512
-- [ ] E2 yolo26n @ 320 / 416 / 512 / 640
+- [x] E1 yolo11n @ 320/416/512: 0.103 / 0.142 / 0.171
+- [x] E2 yolo26n @ 320/416/512/640: 0.113 / 0.151 / 0.185 / 0.209; traffic light 0.04 at 320
 
 ## Resume (next session)
 Stopped 2026-12-13 ~22:00. Finished runs are skipped, half-done run dirs are deleted automatically.
@@ -47,3 +47,9 @@ Suggested order (E first, it matters for the target devices):
   uv run run.py configs/sweep_d/d_26s_s1.yaml   # ~1 h, optional
   uv run run.py configs/sweep_d/d_26m.yaml      # ~2 h, optional (wrong direction for embedded)
   uv run report.py
+
+## Next ideas (not run)
+- Embedded-relevant GT: keep only objects above a size / in the lower image half (near the walker), evaluate per deployment resolution.
+- Class reduction for embedded (e.g. obstacle / person / vehicle) and crop of the relevant image region instead of downscaling.
+- Longer training (100+ ep) for the deployment model; ignore-aware eval inside the Lightning module.
+- Test on the 50 hand-labelled German images (real instance boxes) once available.

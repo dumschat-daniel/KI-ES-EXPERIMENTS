@@ -7,9 +7,12 @@ Zahlen: mAP50-95 auf Validation, Val-GT immer Default-Labels. Differenzen zähle
 - **Watershed-Instanz-Split schadet** (alle Klassen −0,029): künstliche Schnitte, oft visuell falsch.
 - **`drop_border` schadet stark** (0,17 statt 0,27): 255 ist nicht nur Padding, sondern auch nicht unterstützte Objekte, die 51–59 % der Objekte berühren.
 - **Auflösung ist der größte Trainingshebel:** gegenüber 1152: 640 −0,079, 960 −0,013, **1536 (hochskaliert) +0,036** (YOLO11n 0,322 nach 20 Ep. > 11n@1152 nach 40 Ep.). Kleine Objekte begrenzen alles – Konflikt mit eingebetteten Zielgeräten.
-- **Modell (40 Ep.):** YOLO11n 0,298 · YOLO26n 0,297 · YOLO11s 0,337 · **YOLO26s 0,353** (10 M Params, 75 GFLOPs, 5,8 ms/Bild). YOLO12n: kein Gewinn, doppelte Trainingszeit.
+- **Modell (40 Ep.):** YOLO11n 0,298 · YOLO26n 0,297 · YOLO11s 0,337 · **YOLO26s 0,350** (2 Seeds; 10 M Params, 75 GFLOPs, 5,8 ms/Bild) · YOLO26m 0,385 (245 GFLOPs, 13,8 ms, 3 h Training). YOLO12n: kein Gewinn, doppelte Trainingszeit.
 - **Hyperparameter:** SGD, Backbone-Freeze, `rect`, Mosaic aus, scale 0,9, cls 1,0 alle im Rauschen → Ultralytics-Defaults belassen. Freeze/`rect` sparen ~28 % Zeit.
 - **Epochen:** 10 → 20 → 40 Ep. bei YOLO11n: 0,271 → 0,286 → 0,298 (flacht ab).
 - **Test-Split (einmalig):** gleiche Rangfolge; YOLO26s 0,395 (mAP50 0,623), YOLO11n 0,323.
 - **Ignore-Problem:** Manche Objekte (v. a. Personen) sind 255 und haben keine GT-Box → korrekte Detektionen zählen als FP. Vorhersagen mit ≥ 50 % 255 in der Box verwerfen: +0,01 mAP bei allen Modellen. Für die finale Evaluation empfohlen.
+- **Deployment-Auflösung (Phase E, 20 Ep., mAP50-95 YOLO11n / YOLO26n):** 320: 0,103 / 0,113 · 416: 0,142 / 0,151 · 512: 0,171 / 0,185 · 640: 0,205 / 0,209 · 1152: 0,286 / 0,299 · 1536: 0,322 / 0,331. Keine Sättigung; YOLO26n bei kleiner Auflösung leicht besser.
+- **Pro Klasse bei 320 px (YOLO26n):** Fahrzeug 0,28, Person 0,12, Fahrrad 0,06, Hindernis 0,06, **Ampel 0,04**. Unter 512 px sind Ampeln und Hindernisse praktisch nicht erkennbar; nur Fahrzeuge bleiben brauchbar.
+- **Achtung bei kleiner Auflösung:** Die GT enthält weiterhin alle winzigen Objekte (bei 320 px oft < 2 px), die Metrik bestraft also Unmögliches. Für Embedded sinnvoller: nur relevante (nahe, große) Objekte labeln und bewerten.
 - **Empfehlung:** Default-Labels, imgsz 1152, YOLO26s (bzw. 11n/26n bei engem Latenzbudget), Ultralytics-Hyperparameter.
