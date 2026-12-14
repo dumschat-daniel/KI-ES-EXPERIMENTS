@@ -5,6 +5,7 @@ Val GT per run in column 'val GT' (runs with the same val GT are comparable). AP
 | run | changes vs default | train boxes | val GT | mAP50 | mAP50-95 | P | R | person | vehicle | bicycle | traffic_light | obstacle | min |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | c_yolo26s | eval.model=yolo26s.pt, eval.epochs=40 | 24218 | default | 0.5712 | 0.3534 | 0.6182 | 0.5805 | 0.3836 | 0.5488 | 0.3017 | 0.2769 | 0.2561 | 62.9 |
+| d_26s_s1 | eval.model=yolo26s.pt, eval.epochs=40, eval.seed=1 | 24218 | default | 0.5679 | 0.3474 | 0.6751 | 0.525 | 0.3866 | 0.5341 | 0.315 | 0.2589 | 0.2422 | 59.5 |
 | c_yolo11s | eval.model=yolo11s.pt, eval.epochs=40 | 24218 | default | 0.5575 | 0.3372 | 0.6238 | 0.5425 | 0.3758 | 0.5346 | 0.2712 | 0.2791 | 0.2252 | 49.7 |
 | d_26n_img1536 | eval.model=yolo26n.pt, eval.epochs=20, eval.imgsz=1536 | 24218 | default | 0.539 | 0.3314 | 0.6061 | 0.5112 | 0.3844 | 0.5227 | 0.2822 | 0.2352 | 0.2324 | 32.6 |
 | d_11n_img1536 | eval.epochs=20, eval.imgsz=1536 | 24218 | default | 0.5437 | 0.322 | 0.6119 | 0.5165 | 0.3652 | 0.5059 | 0.2727 | 0.2474 | 0.2187 | 27.0 |
