@@ -1,0 +1,5 @@
+name: d_26s_s1                    # seed check for best model (c_yolo26s 0.353)
+eval:
+  epochs: 40
+  model: yolo26s.pt
+  seed: 1

@@ -1,0 +1,53 @@
+{
+  "params": {
+    "close_kernel": 3,
+    "min_area": 100,
+    "min_side": 4,
+    "obstacle_max_area_low_fill": null
+  },
+  "names": [
+    "person",
+    "vehicle",
+    "bicycle",
+    "traffic_light",
+    "obstacle"
+  ],
+  "splits": {
+    "training": {
+      "images": 2190,
+      "empty_images": 89,
+      "boxes": 24218,
+      "boxes_per_class": {
+        "person": 2697,
+        "vehicle": 6217,
+        "bicycle": 825,
+        "traffic_light": 1530,
+        "obstacle": 12949
+      }
+    },
+    "validation": {
+      "images": 281,
+      "empty_images": 10,
+      "boxes": 2961,
+      "boxes_per_class": {
+        "person": 328,
+        "vehicle": 765,
+        "bicycle": 106,
+        "traffic_light": 143,
+        "obstacle": 1619
+      }
+    },
+    "testing": {
+      "images": 281,
+      "empty_images": 10,
+      "boxes": 3080,
+      "boxes_per_class": {
+        "person": 353,
+        "vehicle": 760,
+        "bicycle": 100,
+        "traffic_light": 216,
+        "obstacle": 1651
+      }
+    }
+  }
+}

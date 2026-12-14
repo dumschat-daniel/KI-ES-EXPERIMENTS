@@ -1,0 +1,4 @@
+name: b_rect                     # no letterbox padding, but no shuffle/mosaic
+eval:
+  epochs: 20
+  rect: true

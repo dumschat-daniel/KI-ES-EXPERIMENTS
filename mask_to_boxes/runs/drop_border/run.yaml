@@ -1,0 +1,120 @@
+config:
+  name: drop_border
+  data:
+    root: C:\Users\ddums\Uni\test\KI-ES\sensation_ds_v2_1_1152x768
+    train_split: training
+    val_split: validation
+  classes:
+    '4': person
+    '5': vehicle
+    '6': bicycle
+    '7': traffic_light
+    '8': obstacle
+  labels:
+    close_kernel: 3
+    close_shape: rect
+    connectivity: 8
+    min_area: 100
+    min_side: 4
+    drop_border_truncated: true
+    low_fill_filter:
+      enabled: false
+      classes:
+      - 8
+      min_area: 5000
+      max_fill: 0.15
+    per_class: {}
+  eval:
+    enabled: true
+    val_labels: reference
+    reference_config: C:\Users\ddums\Uni\test\KI-ES\experiments\mask_to_boxes\configs\default.yaml
+    model: yolo11n.pt
+    epochs: 10
+    imgsz: 1152
+    rect: false
+    batch: 8
+    seed: 0
+    workers: 4
+    device: 0
+  output:
+    runs_dir: C:\Users\ddums\Uni\test\KI-ES\experiments\mask_to_boxes\runs
+    n_samples: 6
+variant_file: C:\Users\ddums\Uni\test\KI-ES\experiments\mask_to_boxes\configs\sweep\drop_border.yaml
+results:
+  labels:
+    train:
+      split: training
+      label_config: drop_border
+      images: 2190
+      empty_images: 303
+      boxes: 8616
+      per_class:
+        person:
+          boxes: 982
+          min_side_p10: 10.0
+          min_side_p50: 19.0
+        vehicle:
+          boxes: 2346
+          min_side_p10: 11.0
+          min_side_p50: 24.0
+        bicycle:
+          boxes: 289
+          min_side_p10: 11.0
+          min_side_p50: 33.0
+        traffic_light:
+          boxes: 1032
+          min_side_p10: 9.0
+          min_side_p50: 15.0
+        obstacle:
+          boxes: 3967
+          min_side_p10: 6.0
+          min_side_p50: 15.0
+    val:
+      split: validation
+      label_config: default
+      images: 281
+      empty_images: 10
+      boxes: 2961
+      per_class:
+        person:
+          boxes: 328
+          min_side_p10: 10.0
+          min_side_p50: 21.0
+        vehicle:
+          boxes: 765
+          min_side_p10: 12.0
+          min_side_p50: 33.0
+        bicycle:
+          boxes: 106
+          min_side_p10: 12.0
+          min_side_p50: 33.0
+        traffic_light:
+          boxes: 143
+          min_side_p10: 9.0
+          min_side_p50: 16.0
+        obstacle:
+          boxes: 1619
+          min_side_p10: 5.0
+          min_side_p50: 15.0
+  eval:
+    map50_95: 0.1732
+    map50: 0.3116
+    precision: 0.4428
+    recall: 0.3167
+    per_class:
+      person:
+        ap50_95: 0.2231
+        ap50: 0.4106
+      vehicle:
+        ap50_95: 0.3265
+        ap50: 0.5283
+      bicycle:
+        ap50_95: 0.107
+        ap50: 0.2181
+      traffic_light:
+        ap50_95: 0.1417
+        ap50: 0.2695
+      obstacle:
+        ap50_95: 0.0678
+        ap50: 0.1316
+    train_minutes: 7.3

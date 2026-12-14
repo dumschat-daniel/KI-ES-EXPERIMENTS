@@ -1,0 +1,3 @@
+name: cross3                       # note: OpenCV's 3x3 ellipse equals the 3x3 cross
+labels:
+  close_shape: cross

@@ -1,0 +1,4 @@
+name: b_yolo12n
+eval:
+  epochs: 20
+  model: yolo12n.pt

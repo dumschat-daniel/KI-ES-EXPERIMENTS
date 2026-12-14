@@ -1,0 +1,4 @@
+name: b_nomosaic
+eval:
+  epochs: 20
+  train_args: {mosaic: 0.0}

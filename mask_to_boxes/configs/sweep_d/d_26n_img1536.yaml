@@ -1,0 +1,5 @@
+name: d_26n_img1536               # vs b_yolo26n 0.299 (2 seeds)
+eval:
+  epochs: 20
+  imgsz: 1536
+  model: yolo26n.pt

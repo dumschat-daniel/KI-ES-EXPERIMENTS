@@ -1,0 +1,4 @@
+name: split_obstacle_r5
+labels:
+  per_class:
+    8: {split_radius: 5}

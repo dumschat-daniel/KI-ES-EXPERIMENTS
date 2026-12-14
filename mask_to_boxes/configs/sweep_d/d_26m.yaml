@@ -1,0 +1,4 @@
+name: d_26m                       # bigger model (if time)
+eval:
+  epochs: 40
+  model: yolo26m.pt

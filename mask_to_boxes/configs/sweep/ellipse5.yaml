@@ -1,0 +1,4 @@
+name: ellipse5
+labels:
+  close_kernel: 5
+  close_shape: ellipse

@@ -1,0 +1,5 @@
+name: e_26n_img640               # deployment resolution sweep (phase E)
+eval:
+  epochs: 20
+  imgsz: 640
+  model: yolo26n.pt

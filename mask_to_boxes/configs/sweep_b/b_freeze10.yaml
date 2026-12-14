@@ -1,0 +1,4 @@
+name: b_freeze10                 # backbone frozen (transfer only)
+eval:
+  epochs: 20
+  train_args: {freeze: 10}

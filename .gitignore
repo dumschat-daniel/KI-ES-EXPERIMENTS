@@ -1,0 +1,9 @@
+# data & checkpoints never go into git
+*.pt
+**/weights/
+**/runs/*/data/
+**/labels.cache
+**/__pycache__/
+mask_to_boxes/.next/
+mask_to_boxes/09_test_eval/out/ul/
+*.log

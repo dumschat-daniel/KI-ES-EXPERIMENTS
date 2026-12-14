@@ -1,0 +1,3 @@
+name: _smoke                       # pipeline test only: 1 epoch
+eval:
+  epochs: 1

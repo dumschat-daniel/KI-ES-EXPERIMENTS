@@ -1,0 +1,3 @@
+name: b_base                     # phase B baseline: default labels, 20 epochs
+eval:
+  epochs: 20

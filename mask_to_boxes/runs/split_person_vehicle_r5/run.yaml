@@ -1,0 +1,138 @@
+config:
+  name: split_person_vehicle_r5
+  data:
+    root: C:\Users\ddums\Uni\test\KI-ES\sensation_ds_v2_1_1152x768
+    train_split: training
+    val_split: validation
+  classes:
+    '4': person
+    '5': vehicle
+    '6': bicycle
+    '7': traffic_light
+    '8': obstacle
+  labels:
+    close_kernel: 3
+    close_shape: rect
+    connectivity: 8
+    min_area: 100
+    min_side: 4
+    drop_border_truncated: false
+    low_fill_filter:
+      enabled: false
+      classes:
+      - 8
+      min_area: 5000
+      max_fill: 0.15
+    split_radius: 0.0
+    split_min_marker: 30
+    per_class:
+      '4':
+        close_kernel: null
+        connectivity: null
+        min_area: null
+        min_side: null
+        split_radius: 5.0
+      '5':
+        close_kernel: null
+        connectivity: null
+        min_area: null
+        min_side: null
+        split_radius: 5.0
+  eval:
+    enabled: true
+    val_labels: reference
+    reference_config: C:\Users\ddums\Uni\test\KI-ES\experiments\mask_to_boxes\configs\default.yaml
+    model: yolo11n.pt
+    epochs: 10
+    imgsz: 1152
+    rect: false
+    batch: 8
+    seed: 0
+    workers: 4
+    device: 0
+    train_args: {}
+  output:
+    runs_dir: C:\Users\ddums\Uni\test\KI-ES\experiments\mask_to_boxes\runs
+    n_samples: 6
+variant_file: C:\Users\ddums\Uni\test\KI-ES\experiments\mask_to_boxes\configs\sweep_a4\split_person_vehicle_r5.yaml
+results:
+  labels:
+    train:
+      split: training
+      label_config: split_person_vehicle_r5
+      images: 2190
+      empty_images: 89
+      boxes: 24749
+      per_class:
+        person:
+          boxes: 2923
+          min_side_p10: 11.0
+          min_side_p50: 21.0
+        vehicle:
+          boxes: 6522
+          min_side_p10: 11.0
+          min_side_p50: 30.0
+        bicycle:
+          boxes: 825
+          min_side_p10: 11.0
+          min_side_p50: 27.0
+        traffic_light:
+          boxes: 1530
+          min_side_p10: 9.0
+          min_side_p50: 16.0
+        obstacle:
+          boxes: 12949
+          min_side_p10: 6.0
+          min_side_p50: 16.0
+    val:
+      split: validation
+      label_config: default
+      images: 281
+      empty_images: 10
+      boxes: 2961
+      per_class:
+        person:
+          boxes: 328
+          min_side_p10: 10.0
+          min_side_p50: 21.0
+        vehicle:
+          boxes: 765
+          min_side_p10: 12.0
+          min_side_p50: 33.0
+        bicycle:
+          boxes: 106
+          min_side_p10: 12.0
+          min_side_p50: 33.0
+        traffic_light:
+          boxes: 143
+          min_side_p10: 9.0
+          min_side_p50: 16.0
+        obstacle:
+          boxes: 1619
+          min_side_p10: 5.0
+          min_side_p50: 15.0
+  eval:
+    map50_95: 0.2547
+    map50: 0.4556
+    precision: 0.5412
+    recall: 0.4492
+    per_class:
+      person:
+        ap50_95: 0.304
+        ap50: 0.5297
+      vehicle:
+        ap50_95: 0.4174
+        ap50: 0.6746
+      bicycle:
+        ap50_95: 0.2277
+        ap50: 0.4237
+      traffic_light:
+        ap50_95: 0.1635
+        ap50: 0.3343
+      obstacle:
+        ap50_95: 0.1607
+        ap50: 0.3158
+    train_minutes: 7.4
+    params_m: 2.61
+    gflops_at_imgsz: 21.7
+    inference_ms_per_img: 2.6

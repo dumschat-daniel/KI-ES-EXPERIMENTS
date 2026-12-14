@@ -1,0 +1,4 @@
+name: b_img640
+eval:
+  epochs: 20
+  imgsz: 640

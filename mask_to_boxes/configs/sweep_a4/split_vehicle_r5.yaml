@@ -1,0 +1,4 @@
+name: split_vehicle_r5
+labels:
+  per_class:
+    5: {split_radius: 5}

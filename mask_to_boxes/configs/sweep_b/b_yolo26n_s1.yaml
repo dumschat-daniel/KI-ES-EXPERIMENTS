@@ -1,0 +1,5 @@
+name: b_yolo26n_s1               # seed check for yolo26n gain
+eval:
+  epochs: 20
+  model: yolo26n.pt
+  seed: 1

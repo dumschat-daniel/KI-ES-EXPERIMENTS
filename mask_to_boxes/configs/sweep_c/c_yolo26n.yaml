@@ -1,0 +1,4 @@
+name: c_yolo26n
+eval:
+  epochs: 40
+  model: yolo26n.pt

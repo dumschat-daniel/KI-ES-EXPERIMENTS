@@ -1,0 +1,56 @@
+# Mask -> box label generation + quick detector evaluation.
+# Variants in configs/sweep/*.yaml only contain overrides; they are deep-merged onto this file.
+# Relative paths are resolved against experiments/mask_to_boxes/.
+
+name: default                      # run folder name: runs/<name>/
+
+data:
+  root: ../../sensation_ds_v2_1_1152x768   # SENSATION root (read-only, never written)
+  train_split: training                    # training
+  val_split: validation                    # validation | testing (keep testing for the final report only)
+
+classes:                           # SENSATION mask id -> class name. Delete a line to drop that class.
+  4: person                        # YOLO ids are assigned 0..K-1 in this order
+  5: vehicle
+  6: bicycle
+  7: traffic_light
+  8: obstacle
+
+labels:
+  close_kernel: 3                  # 1 = no closing | 3 | 5 | 7 ...  (larger: fewer fragments, more fused objects)
+  close_shape: rect                # rect | ellipse | cross
+  connectivity: 8                  # 4 | 8  (8 joins diagonal neighbours -> fewer, larger components)
+  min_area: 100                    # px at 1152x768; 0 | 25 | 50 | 100 | 200 | 400
+  min_side: 4                      # px; shorter box side below this is dropped; 0 = off
+  drop_border_truncated: false     # true: drop components touching ignore/padding (255) | false: keep
+  low_fill_filter:                 # drop large components with low fill (area / box area)
+    enabled: false                 # true | false  (step 03: mostly drops real pole+fence obstacles)
+    classes: [8]                   # mask ids the filter applies to
+    min_area: 5000                 # only components larger than this are candidates
+    max_fill: 0.15                 # drop if fill < max_fill; 0.1 | 0.15 | 0.2 | 0.3
+  split_radius: 0                  # 0 = off | 3 | 5 | 8: watershed split of fused blobs at necks (step 07)
+                                   # blobs with >= 2 cores (distance to border > r) are split
+  split_min_marker: 30             # px; cores smaller than this are ignored
+  per_class: {}                    # per-class overrides of close_kernel / min_area / min_side / connectivity / split_radius
+                                   # e.g. {5: {close_kernel: 1}, 7: {min_area: 50}}
+
+eval:
+  enabled: true                    # false: only generate labels + label stats
+  val_labels: reference            # reference: val GT built with reference_config (fair comparison across runs)
+                                   # self: val GT built with this run's settings (numbers NOT comparable)
+  reference_config: configs/default.yaml
+  model: yolo11n.pt                # yolo11n.pt | yolo12n.pt | yolo26n.pt | *s.pt / *m.pt for larger models
+  epochs: 10                       # short budget for relative comparisons; 10 | 20 | 50
+  imgsz: 1152                      # 640 | 960 | 1152 (native width; small objects need it)
+  rect: false                      # true: no letterbox padding but also no shuffle/mosaic | false
+  batch: 8                         # 4 | 8 | 16 (VRAM: 16 GB RTX 4060 Ti fits 8 at 1152 for n-models)
+  seed: 0                          # repeat a config with other seeds to estimate run-to-run noise
+  workers: 4
+  device: 0                        # 0 = first GPU | cpu
+  train_args: {}                   # passed to Ultralytics train(), e.g. {optimizer: SGD, lr0: 0.01, freeze: 10,
+                                   #   mosaic: 0.0, close_mosaic: 0, scale: 0.5, fliplr: 0.5, hsv_h: 0.015,
+                                   #   cos_lr: true, patience: 100, cls: 0.5, box: 7.5}
+
+output:
+  runs_dir: runs
+  n_samples: 6                     # label overlay images per split written to runs/<name>/samples/

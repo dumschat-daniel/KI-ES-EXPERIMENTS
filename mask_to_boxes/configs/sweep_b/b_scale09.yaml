@@ -1,0 +1,4 @@
+name: b_scale09                  # stronger scale aug (default 0.5)
+eval:
+  epochs: 20
+  train_args: {scale: 0.9}

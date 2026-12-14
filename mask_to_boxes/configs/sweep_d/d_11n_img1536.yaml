@@ -1,0 +1,4 @@
+name: d_11n_img1536               # upsampling 1152 -> 1536 for small objects (vs b_base 0.286)
+eval:
+  epochs: 20
+  imgsz: 1536

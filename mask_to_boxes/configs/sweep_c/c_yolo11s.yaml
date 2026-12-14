@@ -1,0 +1,4 @@
+name: c_yolo11s
+eval:
+  epochs: 40
+  model: yolo11s.pt

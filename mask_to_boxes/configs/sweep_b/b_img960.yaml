@@ -1,0 +1,4 @@
+name: b_img960
+eval:
+  epochs: 20
+  imgsz: 960

@@ -1,0 +1,4 @@
+name: b_cls1                     # higher cls loss gain (default 0.5)
+eval:
+  epochs: 20
+  train_args: {cls: 1.0}

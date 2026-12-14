@@ -1,0 +1,3 @@
+name: default_seed1        # same as default, other seed -> noise estimate
+eval:
+  seed: 1

@@ -1,0 +1,4 @@
+name: vehicle_noclose              # vehicles fuse most under closing (step 02) -> no closing for them only
+labels:
+  per_class:
+    5: {close_kernel: 1}

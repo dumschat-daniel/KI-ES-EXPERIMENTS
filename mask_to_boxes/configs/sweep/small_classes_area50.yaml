@@ -1,0 +1,5 @@
+name: small_classes_area50         # keep more small traffic lights / obstacles
+labels:
+  per_class:
+    7: {min_area: 50}
+    8: {min_area: 50}

@@ -1,0 +1,10 @@
+path: C:/Users/ddums/Uni/test/KI-ES/sensation_ds_v2_1_1152x768
+train: training/images
+val: validation/images
+test: testing/images
+names:
+  0: person
+  1: vehicle
+  2: bicycle
+  3: traffic_light
+  4: obstacle

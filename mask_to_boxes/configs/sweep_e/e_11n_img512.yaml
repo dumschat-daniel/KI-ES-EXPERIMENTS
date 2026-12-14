@@ -1,0 +1,5 @@
+name: e_11n_img512               # deployment resolution sweep (phase E)
+eval:
+  epochs: 20
+  imgsz: 512
+  model: yolo11n.pt

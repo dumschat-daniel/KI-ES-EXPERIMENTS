@@ -1,0 +1,4 @@
+name: c_base                 # phase C baseline: yolo11n, default labels, 40 epochs
+eval:
+  epochs: 40
+  seed: 0

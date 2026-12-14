@@ -1,0 +1,5 @@
+name: c_close5                   # does a label effect (close 5, -0.010 at 10 ep) survive 40 epochs?
+labels:
+  close_kernel: 5
+eval:
+  epochs: 40

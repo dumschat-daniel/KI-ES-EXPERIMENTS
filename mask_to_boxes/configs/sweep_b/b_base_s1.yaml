@@ -1,0 +1,4 @@
+name: b_base_s1
+eval:
+  epochs: 20
+  seed: 1

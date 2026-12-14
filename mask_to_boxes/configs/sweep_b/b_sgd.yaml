@@ -1,0 +1,4 @@
+name: b_sgd
+eval:
+  epochs: 20
+  train_args: {optimizer: SGD, lr0: 0.01}

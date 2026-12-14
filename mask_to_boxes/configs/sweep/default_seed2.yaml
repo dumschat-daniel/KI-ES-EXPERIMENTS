@@ -1,0 +1,3 @@
+name: default_seed2                # third seed for the noise estimate
+eval:
+  seed: 2
